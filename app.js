@@ -1,7 +1,3 @@
-/* =====================================================================
-   app.js — ระบบแสดงผลและสลับแท็บ (Single Page Application)
-   ปกติไม่ต้องแก้ไฟล์นี้ ข้อมูลทั้งหมดอยู่ใน data.js
-   ===================================================================== */
 (function () {
   "use strict";
 
@@ -11,9 +7,6 @@
   const modal      = document.getElementById("modal");
   const modalBox   = document.getElementById("modalBox");
 
-  /* ---------- Helpers ---------- */
-
-  // กรอบรูป: ถ้าไม่มีรูปหรือโหลดไม่ได้ จะแสดงกรอบเปล่าแทนอัตโนมัติ
   function photo(src, label = "ใส่รูปภาพ", cls = "") {
     const img = src
       ? `<img src="${src}" alt="${label}" loading="lazy"
@@ -36,7 +29,6 @@
       </div>`;
   }
 
-  /* ---------- หน้า 1 (หน้าแรก) ---------- */
   function renderHome() {
     const p = PARTY;
     const policyKeys = ["academic", "rules", "activities", "sports"].filter((k) => POLICIES[k]);
@@ -88,7 +80,6 @@
       </section>`;
   }
 
-  /* ---------- สมาชิกพรรค ---------- */
   function memberCard(m, i, extraStyle = "") {
     return `
       <article class="card member-card ${m.featured ? "featured" : ""}" data-member="${i}" tabindex="0" style="${extraStyle}">
@@ -146,7 +137,6 @@
 
   function closeModal() { modal.classList.remove("open"); }
 
-  /* ---------- นโยบายของพรรค (ภาพรวม) ---------- */
   function renderPolicies() {
     const cards = Object.keys(POLICIES).map((key) => {
       const d = POLICIES[key];
@@ -164,7 +154,6 @@
       `<div class="grid grid-2">${cards}</div>`;
   }
 
-  /* ---------- หน้านโยบายแต่ละด้าน ---------- */
   function renderPolicyPage(key) {
     const d = POLICIES[key];
     const items = d.items.map((it, i) => `
@@ -182,7 +171,6 @@
       `<div class="policy-list">${items}</div>`;
   }
 
-  /* ---------- ช่องทางติดต่อ ---------- */
   function renderContact() {
     const c = CONTACT;
     const cards = c.channels.map((ch) => `
@@ -199,7 +187,6 @@
       </div>` : ""}`;
   }
 
-  /* ---------- เพิ่มเติม ---------- */
   function renderMore() {
     const m = MORE;
     const sections = m.sections.map((s) =>
@@ -209,7 +196,6 @@
       <div class="grid grid-2">${sections}</div>`;
   }
 
-  /* ---------- Router: สลับหน้าโดยไม่รีโหลด ---------- */
   const ROUTES = {
     home: renderHome,
     members: renderMembers,
@@ -228,7 +214,6 @@
 
     app.innerHTML = `<div class="page fade-in">${html}</div>`;
 
-    // ไฮไลต์แท็บที่เลือก
     navLinks.querySelectorAll("a").forEach((a) =>
       a.classList.toggle("active", a.dataset.id === id));
 
@@ -239,7 +224,6 @@
     window.scrollTo(0, 0);
   }
 
-  /* ---------- เมนู / มือถือ ---------- */
   function buildNav() {
     navLinks.innerHTML = TABS.map((t) =>
       `<li><a href="#${t.id}" data-id="${t.id}">${t.label}</a></li>`).join("");
@@ -255,7 +239,6 @@
     menuToggle.classList.toggle("open");
   });
 
-  /* ---------- Event รวม (คลิกในเนื้อหา) ---------- */
   app.addEventListener("click", (e) => {
     if (e.target.closest("#welcomeBtn")) {
       const box = document.getElementById("welcomeBox");
@@ -278,7 +261,6 @@
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
 
-  /* ---------- ประกายแสงพื้นหลัง ---------- */
   function createSparkles(count = 28) {
     const wrap = document.getElementById("sparkles");
     for (let i = 0; i < count; i++) {
@@ -292,7 +274,6 @@
     }
   }
 
-  /* ---------- เริ่มต้น ---------- */
   function init() {
     document.getElementById("navLogo").src = PARTY.logo;
     document.getElementById("favicon").href = PARTY.logo;
