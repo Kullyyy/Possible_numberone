@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>พรรค Possible | เบอร์ 1</title>
+  <link rel="icon" id="favicon" href="">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ประกายแสงพื้นหลัง (สร้างอัตโนมัติจาก app.js) -->
+  <div class="sparkles" id="sparkles" aria-hidden="true"></div>
+
+  <!-- ===== แถบเมนูด้านบน ===== -->
+  <header class="navbar">
+    <a href="#home" class="brand">
+      <img id="navLogo" src="" alt="โลโก้พรรค" onerror="this.style.visibility='hidden'">
+      <span class="brand-text">
+        <strong id="navName">Possible</strong>
+        <small id="navNumber">เบอร์ 1</small>
+      </span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="เปิด/ปิดเมนู">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav>
+      <ul class="nav-links" id="navLinks"><!-- สร้างจาก TABS ใน data.js --></ul>
+    </nav>
+  </header>
+
+  <!-- ===== พื้นที่แสดงเนื้อหาแต่ละแท็บ ===== -->
+  <main id="app"></main>
+
+  <!-- ===== ป๊อปอัปประวัติสมาชิก ===== -->
+  <div class="modal" id="modal">
+    <div class="modal-box" id="modalBox"></div>
+  </div>
+
+  <footer class="footer" id="footer"></footer>
+
+  <!-- ต้องโหลด data.js ก่อน app.js เสมอ -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
