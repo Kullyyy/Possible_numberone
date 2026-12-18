@@ -7,6 +7,34 @@
   const modal      = document.getElementById("modal");
   const modalBox   = document.getElementById("modalBox");
 
+  const CHANNEL_ICONS = {
+    instagram: `<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" style="display:block;margin:0 auto;">
+      <defs>
+        <radialGradient id="igGrad" cx="30%" cy="107%" r="150%">
+          <stop offset="0%" stop-color="#fdf497"/>
+          <stop offset="5%" stop-color="#fdf497"/>
+          <stop offset="45%" stop-color="#fd5949"/>
+          <stop offset="60%" stop-color="#d6249f"/>
+          <stop offset="90%" stop-color="#285AEB"/>
+        </radialGradient>
+      </defs>
+      <rect x="4" y="4" width="40" height="40" rx="11" fill="url(#igGrad)"/>
+      <circle cx="24" cy="24" r="9" fill="none" stroke="#ffffff" stroke-width="3.2"/>
+      <circle cx="34.2" cy="13.8" r="2.2" fill="#ffffff"/>
+    </svg>`,
+    tiktok: `<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" style="display:block;margin:0 auto;">
+      <path fill="#25F4EE" d="M34.2 6h-5.6v24.4a6.2 6.2 0 1 1-6.2-6.2c.7 0 1.4.1 2 .3v-5.7a11.8 11.8 0 0 0-2-.2A11.8 11.8 0 1 0 34.2 30.5V17.4a17.3 17.3 0 0 0 9.8 3v-5.6A11.8 11.8 0 0 1 34.2 6z" transform="translate(-2.2 -1.6)"/>
+      <path fill="#FE2C55" d="M36.6 8.4H31v24.4a6.2 6.2 0 1 1-6.2-6.2c.7 0 1.4.1 2 .3v-5.7a11.8 11.8 0 0 0-2-.2A11.8 11.8 0 1 0 36.6 32.9V19.8a17.3 17.3 0 0 0 9.8 3v-5.6a11.8 11.8 0 0 1-9.8-8.8z" transform="translate(1.2 1.2)"/>
+      <path fill="#111827" d="M35.4 7.2h-5.6v24.4a6.2 6.2 0 1 1-6.2-6.2c.7 0 1.4.1 2 .3v-5.7a11.8 11.8 0 0 0-2-.2A11.8 11.8 0 1 0 35.4 31.7V18.6a17.3 17.3 0 0 0 9.8 3v-5.6a11.8 11.8 0 0 1-9.8-8.8z"/>
+    </svg>`,
+  };
+
+  function channelIcon(ch) {
+    const key = (ch.platform || "").trim().toLowerCase();
+    if (CHANNEL_ICONS[key]) return CHANNEL_ICONS[key];
+    return ch.icon || "";
+  }
+
   function photo(src, label = "ใส่รูปภาพ", cls = "") {
     const img = src
       ? `<img src="${src}" alt="${label}" loading="lazy"
@@ -175,16 +203,29 @@
     const c = CONTACT;
     const cards = c.channels.map((ch) => `
       <a class="card contact-card" href="${ch.url}" target="_blank" rel="noopener">
-        <span class="contact-icon">${ch.icon}</span>
+        <span class="contact-icon">${channelIcon(ch)}</span>
         <h3>${ch.platform}</h3>
         <p>${ch.label}</p>
       </a>`).join("");
 
+    const qrList = [
+      c.qrImage ? { src: c.qrImage, label: "Instagram" } : null,
+      c.tiktokQrImage ? { src: c.tiktokQrImage, label: "TikTok" } : null,
+    ].filter(Boolean);
+
+    const qrs = qrList.length
+      ? `<div class="card contact-extra" style="display:flex;flex-wrap:wrap;justify-content:center;gap:28px;">
+          ${qrList.map((q) => `
+            <div style="text-align:center;">
+              <div class="qr">${photo(q.src, "QR Code " + q.label, "square")}</div>
+              <p style="margin-top:8px;font-weight:600;">${q.label}</p>
+            </div>`).join("")}
+        </div>`
+      : "";
+
     return pageHeader("ช่องทางติดต่อ", c.intro, "📞") + `
       <div class="grid grid-3">${cards}</div>
-      ${c.qrImage ? `<div class="card contact-extra" style="justify-content: center;">
-        <div class="qr">${photo(c.qrImage, "QR Code", "square")}</div>
-      </div>` : ""}`;
+      ${qrs}`;
   }
 
   function renderMore() {

@@ -4,7 +4,7 @@ const PARTY = {
   kicker: "欢迎大家",
   slogan: "ทุกความฝัน เป็นไปได้ ถ้าเราทำไปด้วยกัน",
   logo: "images/S__14295053.jpg",
-  heroImage: "images/S__19767299.jpg",
+  heroImage: "images/possible_all.png",
   welcomeButton: "Welcome!",
   welcomeTitle: "ยินดีต้อนรับสู่พรรค Possible ✨",
   welcomeMessage:
@@ -99,7 +99,7 @@ const MEMBERS = [
     photo: "images/S__4964414.jpg",
   },
   {
-    name: "กิตติกุล หาญชีวกุล",
+    name: "นายกิตติกุล หาญชีวกุล",
     nickname: "กุล",
     position: "สมาชิกพรรค",
     classroom: "แผนการเรียนวิทยาศาสตร์-คอมพิวเตอร์",
@@ -108,7 +108,7 @@ const MEMBERS = [
     photo: "images/S__4964434.jpg",
   },
   {
-    name: "ธนาธิป วรโชติวนาไพร",
+    name: "นายธนาธิป วรโชติวนาไพร",
     nickname: "โน่",
     position: "สมาชิกพรรค",
     classroom: "แผนการเรียนวิทยาศาสตร์-คอมพิวเตอร์",
@@ -117,7 +117,7 @@ const MEMBERS = [
     photo: "images/S__4964431.jpg",
   },
   {
-    name: "ปิรวัฒน์ หลงละ",
+    name: "นายปิรวัฒน์ หลงละ",
     nickname: "เพชร",
     position: "สมาชิกพรรค",
     classroom: "แผนการเรียน csp",
@@ -249,9 +249,11 @@ const POLICIES = {
 const CONTACT = {
   intro: "มีข้อเสนอแนะหรืออยากพูดคุยกับพรรค!",
   channels: [
-    { icon: "📸", platform: "Instagram", label: "One_Possible", url: "https://instagram.com/One_Possible" },
+    { icon: "📸", platform: "Instagram", label: "One_Possible", url: "https://instagram.com/possiblenumberone" },
+    { icon: "🎵", platform: "TikTok", label: "@possiblenumberone", url: "https://www.tiktok.com/@possiblenumberone" },
   ],
   qrImage: "images/qr.png",
+  tiktokQrImage: "images/qrtt.jpg",
 };
 
 const MORE = {
