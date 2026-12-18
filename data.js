@@ -1,7 +1,7 @@
 const PARTY = {
   name: "Possible",
   number: 1,
-  kicker: "พรรคนักเรียน ปีการศึกษา 2568",
+  kicker: "欢迎大家",
   slogan: "ทุกความฝัน เป็นไปได้ ถ้าเราทำไปด้วยกัน",
   logo: "images/S__14295053.jpg",
   heroImage: "images/S__19767299.jpg",
