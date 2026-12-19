@@ -22,7 +22,26 @@ const TABS = [
   { id: "sports",     label: "สุขอนามัย" },
   { id: "legacy",     label: "สานต่อรุ่นพี่" },
   { id: "more",       label: "เพิ่มเติม" },
+  { id: "report",     label: "แจ้งปัญหา" },
 ];
+
+const REPORT_CONFIG = {
+  sheetUrl: "https://script.google.com/macros/s/AKfycbyokSQ4B4_7xCIYL8Cu1NFjFLDR0PUnsrBYQO6wBqKgLC2dOIww5myUMIBROPNEClIE/exec",
+  intro: "พบปัญหาในโรงเรียนหรือมีข้อเสนอแนะ แจ้งให้พรรค Possible ทราบได้ทันที ไม่ต้องระบุชื่อก็ส่งได้",
+  categories: [
+    "ด้านอาคารสถานที่ / ห้องน้ำ",
+    "ด้านความสะอาด / สุขอนามัย",
+    "ด้านการเรียน / วิชาการ",
+    "ด้านกฎระเบียบ / พฤติกรรม",
+    "ด้านกิจกรรม / อุปกรณ์",
+    "ข้อเสนอแนะอื่น ๆ",
+  ],
+  levels: [
+    "ไม่ระบุ",
+    "ม.ต้น",
+    "ม.ปลาย",
+  ],
+};
 
 const MEMBERS = [
   {
@@ -59,7 +78,7 @@ const MEMBERS = [
     position: "สมาชิกพรรค",
     classroom: "แผนการเรียนภาษาจีน",
     bio: "ช่องทางการติดต่อ: ig : c0hauny",
-    quote: "ถ้าวันนี้ถูกต้องก็ไม่ต้องกลัวพรุ่งนี้",
+    quote: "Stop thinking start doing",
     photo: "images/S__4964424.jpg",
   },
   {

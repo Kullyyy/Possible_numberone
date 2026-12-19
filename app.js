@@ -7,6 +7,29 @@
   const modal      = document.getElementById("modal");
   const modalBox   = document.getElementById("modalBox");
 
+  const POLICY_ORDER = ["sports", "academic", "activities", "rules", "legacy"];
+  const SECTION_CODES = {
+    sports: "P1 : Possible clean & safe",
+    academic: "P2 : Possible Smart & Future",
+    activities: "P3 : Possible fun & Passion",
+    rules: "P4 : Possible Rules & Respect",
+    legacy: "P5 : Possible progress",
+  };
+
+  const NAV_ORDER = [
+    "home",
+    "members",
+    "policies",
+    "contact",
+    "sports",
+    "academic",
+    "activities",
+    "rules",
+    "legacy",
+    "more",
+    "report",
+  ];
+
   const CHANNEL_ICONS = {
     instagram: `<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" style="display:block;margin:0 auto;">
       <defs>
@@ -29,6 +52,283 @@
     </svg>`,
   };
 
+  function getOrderedTabs() {
+    const map = new Map(TABS.map((t) => [t.id, t]));
+    const ordered = NAV_ORDER.map((id) => map.get(id)).filter(Boolean);
+    const rest = TABS.filter((t) => !NAV_ORDER.includes(t.id));
+    return [...ordered, ...rest];
+  }
+
+  function injectSparkleAndMotionStyles() {
+    if (document.getElementById("possibleSparkleStyle")) return;
+    const style = document.createElement("style");
+    style.id = "possibleSparkleStyle";
+    style.textContent = `
+      #sparkles {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 1;
+      }
+
+      .wind-breeze {
+        position: fixed;
+        left: -28%;
+        width: 56vw;
+        height: 2px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.5), rgba(250,204,21,0));
+        filter: blur(0.6px);
+        opacity: 0;
+        pointer-events: none;
+        will-change: transform, opacity;
+        animation: breezeSweep linear infinite;
+      }
+
+      @keyframes breezeSweep {
+        0% {
+          opacity: 0;
+          transform: translate3d(0, 0, 0) skewX(-18deg);
+        }
+        20% {
+          opacity: 0.42;
+        }
+        80% {
+          opacity: 0.32;
+        }
+        100% {
+          opacity: 0;
+          transform: translate3d(145vw, -24px, 0) skewX(-18deg);
+        }
+      }
+
+      .sparkle {
+        position: fixed;
+        width: 7px;
+        height: 7px;
+        border-radius: 999px;
+        background: radial-gradient(circle, #ffffff 0%, #facc15 65%, rgba(250,204,21,0) 100%);
+        box-shadow: 0 0 8px rgba(250,204,21,0.75);
+        opacity: 0;
+        pointer-events: none;
+        will-change: transform, opacity;
+        animation: sparklePop linear infinite;
+      }
+
+      .sparkle.star {
+        width: auto;
+        height: auto;
+        border-radius: 0;
+        background: none;
+        box-shadow: none;
+        color: #facc15;
+        font-size: 16px;
+        line-height: 1;
+        text-shadow: 0 0 10px rgba(250,204,21,0.8), 0 0 16px rgba(255,255,255,0.7);
+      }
+
+      .sparkle.star::before {
+        content: "✦";
+      }
+
+      @keyframes sparklePop {
+        0% {
+          opacity: 0;
+          transform: translate3d(0, 0, 0) scale(0.25) rotate(0deg);
+        }
+        35% {
+          opacity: 0.95;
+          transform: translate3d(12px, -8px, 0) scale(1.15) rotate(45deg);
+        }
+        70% {
+          opacity: 0.7;
+          transform: translate3d(22px, -14px, 0) scale(0.95) rotate(90deg);
+        }
+        100% {
+          opacity: 0;
+          transform: translate3d(30px, -18px, 0) scale(0.2) rotate(130deg);
+        }
+      }
+
+      #app, .navbar, #footer {
+        position: relative;
+        z-index: 2;
+      }
+
+      .navbar {
+        z-index: 1000;
+      }
+
+      #modal {
+        z-index: 9999;
+      }
+
+      @media (max-width: 1024px) {
+        #menuToggle {
+          display: inline-flex !important;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 5px;
+          width: 44px;
+          height: 44px;
+          border-radius: 12px;
+          background: #ffffff;
+          border: 1.5px solid #cde4e6;
+          cursor: pointer;
+          flex-shrink: 0;
+          z-index: 1002;
+        }
+
+        #menuToggle span {
+          display: block;
+          width: 22px;
+          height: 2.5px;
+          border-radius: 999px;
+          background: #0f5c63;
+          transition: transform 0.22s ease, opacity 0.22s ease;
+        }
+
+        #menuToggle.open span:nth-child(1) {
+          transform: translateY(7.5px) rotate(45deg);
+        }
+        #menuToggle.open span:nth-child(2) {
+          opacity: 0;
+        }
+        #menuToggle.open span:nth-child(3) {
+          transform: translateY(-7.5px) rotate(-45deg);
+        }
+
+        #navLinks {
+          display: none !important;
+          position: fixed;
+          top: 68px;
+          left: 12px;
+          right: 12px;
+          max-height: calc(100vh - 88px);
+          overflow-y: auto;
+          flex-direction: column;
+          align-items: stretch;
+          gap: 6px;
+          padding: 12px;
+          border-radius: 18px;
+          background: rgba(255, 255, 255, 0.98);
+          border: 1.5px solid #cde4e6;
+          box-shadow: 0 18px 40px rgba(15, 92, 99, 0.18);
+          z-index: 1001;
+        }
+
+        #navLinks.open {
+          display: flex !important;
+        }
+
+        #navLinks li {
+          width: 100%;
+        }
+
+        #navLinks a {
+          display: flex;
+          align-items: center;
+          width: 100%;
+          padding: 12px 16px;
+          border-radius: 12px;
+          font-size: 1rem;
+          font-weight: 600;
+          color: #0f5c63;
+          text-decoration: none;
+          box-sizing: border-box;
+        }
+
+        #navLinks a.active {
+          background: #e6f4f5;
+          color: #0b464b;
+        }
+      }
+
+      .section-badge, .policy-code {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 5px 14px;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        color: #0f5c63;
+        background: #e6f4f5;
+        border: 1px solid #b9dde0;
+        margin-bottom: 10px;
+        max-width: 100%;
+        text-align: center;
+      }
+
+      .scroll-reveal {
+        opacity: 0;
+        transform: translateY(24px) scale(0.985);
+        transition:
+          opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        will-change: transform, opacity;
+      }
+
+      .scroll-reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+
+      .card {
+        transition:
+          transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+          box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .sparkle, .wind-breeze { display: none !important; }
+        .scroll-reveal { opacity: 1; transform: none; transition: none; }
+        .card, .card:hover { transition: none; transform: none; }
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
+  let revealObserver = null;
+
+  function setupScrollReveal() {
+    if (revealObserver) revealObserver.disconnect();
+
+    const targets = app.querySelectorAll(
+      ".card, .vote-banner, .section-title, .page-header, .policy-item"
+    );
+
+    targets.forEach((el, idx) => {
+      el.classList.add("scroll-reveal");
+      el.style.transitionDelay = `${Math.min((idx % 4) * 70, 210)}ms`;
+    });
+
+    if (!("IntersectionObserver" in window)) {
+      targets.forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
+
+    revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+    );
+
+    targets.forEach((el) => revealObserver.observe(el));
+  }
+
   function channelIcon(ch) {
     const key = (ch.platform || "").trim().toLowerCase();
     if (CHANNEL_ICONS[key]) return CHANNEL_ICONS[key];
@@ -47,10 +347,10 @@
       </div>`;
   }
 
-  function pageHeader(title, subtitle = "", icon = "") {
+  function pageHeader(title, subtitle = "", badge = "") {
     return `
       <div class="page-header">
-        ${icon ? `<span class="page-icon">${icon}</span>` : ""}
+        ${badge ? `<span class="section-badge">${badge}</span>` : ""}
         <h1 class="title-gradient">${title}</h1>
         ${subtitle ? `<p>${subtitle}</p>` : ""}
         <div class="gold-divider"><span>✦</span></div>
@@ -59,12 +359,13 @@
 
   function renderHome() {
     const p = PARTY;
-    const policyKeys = ["academic", "rules", "activities", "sports"].filter((k) => POLICIES[k]);
+    const policyKeys = ["sports", "academic", "activities", "rules"].filter((k) => POLICIES[k]);
     const quickCards = policyKeys.map((key) => {
       const d = POLICIES[key];
+      const code = SECTION_CODES[key] || "";
       return `
         <a href="#${key}" class="card quick-card">
-          <span class="quick-icon">${d.icon}</span>
+          ${code ? `<span class="policy-code">${code}</span>` : ""}
           <h3>${d.title}</h3>
           <p>${d.intro}</p>
           <span class="link-more">ดูนโยบาย →</span>
@@ -133,7 +434,7 @@
         </div>`
       : "";
 
-    return pageHeader("สมาชิกพรรค", "ทีมงานที่พร้อมทำให้ทุกอย่างเป็นไปได้", "👥") + `
+    return pageHeader("สมาชิกพรรค", "ทีมงานที่พร้อมทำให้ทุกอย่างเป็นไปได้") + `
       <div style="display: flex; flex-direction: column; align-items: center; gap: 28px; margin-bottom: 40px;">
         <div style="display: flex; justify-content: center; width: 100%;">
           ${head}
@@ -166,19 +467,24 @@
   function closeModal() { modal.classList.remove("open"); }
 
   function renderPolicies() {
-    const cards = Object.keys(POLICIES).map((key) => {
+    const keys = [
+      ...POLICY_ORDER.filter((k) => POLICIES[k]),
+      ...Object.keys(POLICIES).filter((k) => !POLICY_ORDER.includes(k)),
+    ];
+    const cards = keys.map((key) => {
       const d = POLICIES[key];
+      const code = SECTION_CODES[key] || "";
       const list = d.items.slice(0, 3).map((it) => `<li>${it.title}</li>`).join("");
       return `
         <article class="card policy-cat">
-          <span class="quick-icon">${d.icon}</span>
+          ${code ? `<span class="policy-code">${code}</span>` : ""}
           <h3>${d.title}</h3>
           <ul class="check-list">${list}</ul>
           <a href="#${key}" class="btn btn-teal btn-sm">ดูรายละเอียด</a>
         </article>`;
     }).join("");
 
-    return pageHeader("นโยบายของพรรค", POLICY_INTRO, "🌟") +
+    return pageHeader("นโยบายของพรรค", POLICY_INTRO) +
       `<div class="grid grid-2">${cards}</div>`;
   }
 
@@ -194,7 +500,7 @@
         </div>
       </article>`).join("");
 
-    return pageHeader(d.title, d.intro, d.icon) +
+    return pageHeader(d.title, d.intro, SECTION_CODES[key] || "") +
       (d.coverImage ? `<div class="policy-cover">${photo(d.coverImage, "รูปประกอบ" + d.title, "wide")}</div>` : "") +
       `<div class="policy-list">${items}</div>`;
   }
@@ -223,7 +529,7 @@
         </div>`
       : "";
 
-    return pageHeader("ช่องทางติดต่อ", c.intro, "📞") + `
+    return pageHeader("ช่องทางติดต่อ", c.intro) + `
       <div class="grid grid-3">${cards}</div>
       ${qrs}`;
   }
@@ -233,8 +539,54 @@
     const sections = m.sections.map((s) =>
       `<article class="card"><h3>${s.title}</h3><p style="white-space: pre-line;">${s.text}</p></article>`).join("");
 
-    return pageHeader("เพิ่มเติม", "ข้อมูลอื่น ๆ ของพรรค", "💡") + `
+    return pageHeader("เพิ่มเติม", "ข้อมูลอื่น ๆ ของพรรค") + `
       <div class="grid grid-2">${sections}</div>`;
+  }
+
+  function renderReport() {
+    const r = REPORT_CONFIG;
+    const options = r.categories
+      .map((cat) => `<option value="${cat}">${cat}</option>`)
+      .join("");
+    const levelOptions = (r.levels || ["ไม่ระบุ", "ม.ต้น", "ม.ปลาย"])
+      .map((lv) => `<option value="${lv}">${lv}</option>`)
+      .join("");
+
+    return pageHeader("แจ้งปัญหาโรงเรียน", r.intro) + `
+      <div class="card" style="max-width:680px;margin:0 auto;padding:32px;">
+        <form id="reportForm" style="display:flex;flex-direction:column;gap:18px;">
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <label for="repCategory" style="font-weight:600;color:#0f5c63;">หมวดหมู่ปัญหา *</label>
+            <select id="repCategory" required style="padding:12px 14px;border:1.5px solid #cde4e6;border-radius:12px;font-family:inherit;font-size:1rem;background:#fff;outline:none;">
+              <option value="" disabled selected>เลือกหมวดหมู่...</option>
+              ${options}
+            </select>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <label for="repLevel" style="font-weight:600;color:#0f5c63;">ระดับชั้น (ไม่ระบุชื่อ)</label>
+            <select id="repLevel" style="padding:12px 14px;border:1.5px solid #cde4e6;border-radius:12px;font-family:inherit;font-size:1rem;background:#fff;outline:none;">
+              ${levelOptions}
+            </select>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <label for="repLocation" style="font-weight:600;color:#0f5c63;">สถานที่ / อาคาร / ห้อง</label>
+            <input id="repLocation" type="text" placeholder="เช่น ห้องน้ำชายอาคาร 2, โรงอาหาร" style="padding:12px 14px;border:1.5px solid #cde4e6;border-radius:12px;font-family:inherit;font-size:1rem;outline:none;">
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <label for="repDetail" style="font-weight:600;color:#0f5c63;">รายละเอียดปัญหา / ข้อเสนอแนะ *</label>
+            <textarea id="repDetail" rows="5" required placeholder="พิมพ์อธิบายปัญหาที่พบได้เลย..." style="padding:12px 14px;border:1.5px solid #cde4e6;border-radius:12px;font-family:inherit;font-size:1rem;resize:vertical;outline:none;"></textarea>
+          </div>
+
+          <button type="submit" id="repSubmitBtn" class="btn btn-teal" style="width:100%;justify-content:center;padding:14px;font-size:1.05rem;margin-top:6px;">
+            ส่งเรื่องแจ้งปัญหา
+          </button>
+
+          <p id="repStatus" style="text-align:center;font-weight:600;margin:0;min-height:24px;"></p>
+        </form>
+      </div>`;
   }
 
   const ROUTES = {
@@ -243,6 +595,7 @@
     policies: renderPolicies,
     contact: renderContact,
     more: renderMore,
+    report: renderReport,
   };
 
   function render() {
@@ -254,6 +607,7 @@
     else { location.hash = "home"; return; }
 
     app.innerHTML = `<div class="page fade-in">${html}</div>`;
+    setupScrollReveal();
 
     navLinks.querySelectorAll("a").forEach((a) =>
       a.classList.toggle("active", a.dataset.id === id));
@@ -266,8 +620,14 @@
   }
 
   function buildNav() {
-    navLinks.innerHTML = TABS.map((t) =>
+    navLinks.innerHTML = getOrderedTabs().map((t) =>
       `<li><a href="#${t.id}" data-id="${t.id}">${t.label}</a></li>`).join("");
+  }
+
+  function ensureMenuBars() {
+    if (menuToggle && menuToggle.children.length === 0) {
+      menuToggle.innerHTML = "<span></span><span></span><span></span>";
+    }
   }
 
   function closeMenu() {
@@ -275,9 +635,63 @@
     menuToggle.classList.remove("open");
   }
 
-  menuToggle.addEventListener("click", () => {
+  menuToggle.addEventListener("click", (e) => {
+    e.stopPropagation();
     navLinks.classList.toggle("open");
     menuToggle.classList.toggle("open");
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!navLinks.classList.contains("open")) return;
+    if (!e.target.closest("#navLinks") && !e.target.closest("#menuToggle")) {
+      closeMenu();
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 1024) closeMenu();
+  });
+
+  app.addEventListener("submit", async (e) => {
+    if (e.target.id !== "reportForm") return;
+    e.preventDefault();
+
+    const btn = document.getElementById("repSubmitBtn");
+    const status = document.getElementById("repStatus");
+    const payload = {
+      category: document.getElementById("repCategory").value.trim(),
+      level: document.getElementById("repLevel").value.trim(),
+      location: document.getElementById("repLocation").value.trim(),
+      detail: document.getElementById("repDetail").value.trim(),
+    };
+
+    if (!REPORT_CONFIG.sheetUrl || REPORT_CONFIG.sheetUrl.includes("วาง_URL")) {
+      status.style.color = "#dc2626";
+      status.textContent = "กรุณาใส่ลิงก์ Google Apps Script ใน data.js ก่อนใช้งาน";
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = "กำลังส่งข้อมูล...";
+    status.textContent = "";
+
+    try {
+      await fetch(REPORT_CONFIG.sheetUrl, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload),
+      });
+      status.style.color = "#0d9488";
+      status.textContent = "ส่งเรื่องเรียบร้อยแล้ว ขอบคุณที่ร่วมพัฒนาโรงเรียนครับ ✨";
+      e.target.reset();
+    } catch (err) {
+      status.style.color = "#dc2626";
+      status.textContent = "เกิดข้อผิดพลาดในการส่ง กรุณาลองใหม่อีกครั้ง";
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "ส่งเรื่องแจ้งปัญหา";
+    }
   });
 
   app.addEventListener("click", (e) => {
@@ -303,7 +717,26 @@
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
 
   function createSparkles(count = 28) {
-    const wrap = document.getElementById("sparkles");
+    let wrap = document.getElementById("sparkles");
+    if (!wrap) {
+      wrap = document.createElement("div");
+      wrap.id = "sparkles";
+      wrap.setAttribute("aria-hidden", "true");
+      document.body.prepend(wrap);
+    }
+    if (wrap.dataset.ready === "1") return;
+    wrap.dataset.ready = "1";
+
+    for (let i = 0; i < 4; i++) {
+      const breeze = document.createElement("span");
+      const dur = 7 + Math.random() * 4;
+      breeze.className = "wind-breeze";
+      breeze.style.top = `${18 + i * 20 + Math.random() * 5}vh`;
+      breeze.style.animationDuration = `${dur}s`;
+      breeze.style.animationDelay = `${-(Math.random() * dur)}s`;
+      wrap.appendChild(breeze);
+    }
+
     for (let i = 0; i < count; i++) {
       const s = document.createElement("span");
       s.className = "sparkle" + (i % 3 === 0 ? " star" : "");
@@ -316,6 +749,8 @@
   }
 
   function init() {
+    injectSparkleAndMotionStyles();
+    ensureMenuBars();
     document.getElementById("navLogo").src = PARTY.logo;
     document.getElementById("favicon").href = PARTY.logo;
     document.getElementById("navName").textContent = PARTY.name;
