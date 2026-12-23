@@ -142,7 +142,7 @@ const MEMBERS = [
     classroom: "แผนการเรียนวิทยาศาสตร์-คณิตศาสตร์",
     bio: "ช่องทางการติดต่อ: ig : satayu_p9",
     quote: "การดูถูกคือเสียงของคนที่กลัวความจริง",
-    photo: "images/_261223_1.jpg",
+    photo: "images/T_261223_1.jpg",
   },
 ];
 
