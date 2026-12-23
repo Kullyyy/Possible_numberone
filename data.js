@@ -51,7 +51,7 @@ const MEMBERS = [
     classroom: "แผนการเรียนภาษาจีน",
     bio: "ช่องทางการติดต่อ: ig : lsfp_s",
     quote: "ใจเป็นอิสระ แต่หน้าที่ชัดเจน",
-    photo: "images/S__4964423.jpg",
+    photo: "images/punch_261223_1.jpg",
     featured: true,
   },
   {
@@ -61,7 +61,7 @@ const MEMBERS = [
     classroom: "แผนการเรียนคณิตศาสตร์-ภาษาอังกฤษ",
     bio: "ช่องทางการติดต่อ: ig : piya.thid.a.a",
     quote: "ชีวิตไม่ต้องเป๊ะ แค่ไม่เละก็พอ",
-    photo: "images/S__4964409.jpg",
+    photo: "images/cheetah_261223_1.jpg",
   },
   {
     name: "นางสาวหน่อ ลุงจาย",
@@ -70,7 +70,7 @@ const MEMBERS = [
     classroom: "แผนการเรียนภาษาจีน",
     bio: "ช่องทางการติดต่อ: ig : urloveonlyfei",
     quote: "Study hard, nap harder",
-    photo: "images/S__4964422.jpg",
+    photo: "images/fei_261223_1.jpg",
   },
   {
     name: "นางสาวณิชานันท์ ปันชัย",
@@ -79,16 +79,7 @@ const MEMBERS = [
     classroom: "แผนการเรียนภาษาจีน",
     bio: "ช่องทางการติดต่อ: ig : c0hauny",
     quote: "Stop thinking start doing",
-    photo: "images/S__4964424.jpg",
-  },
-  {
-    name: "นางสาวธนพร ลุงจ่อ",
-    nickname: "น้ำหวาน",
-    position: "สมาชิกพรรค",
-    classroom: "แผนการเรียนคณิตศาสตร์-ภาษาอังกฤษ",
-    bio: "ช่องทางการติดต่อ: ig : niniwxnnn",
-    quote: "อนาคตที่ฝันไว้ ต้องอาศัยตัวเราในวันนี้",
-    photo: "images/S__4964437.jpg",
+    photo: "images/numking_261223_1.jpg",
   },
   {
     name: "นางสาวรัชดาพร บุญเรือง",
@@ -97,7 +88,7 @@ const MEMBERS = [
     classroom: "แผนการเรียนวิทยาศาสตร์-สุขภาพ",
     bio: "ช่องทางการติดต่อ: ig : ratchdx",
     quote: "อ่อนโยนได้แต่อย่าอ่อนแอ",
-    photo: "images/S__4964436.jpg",
+    photo: "images/aim_261223_1.jpg",
   },
   {
     name: "นางสาวกมลชนก สิทธะ",
@@ -106,7 +97,7 @@ const MEMBERS = [
     classroom: "แผนการเรียนวิทยาศาสตร์-สุขภาพ",
     bio: "ช่องทางการติดต่อ: ig : kmcnsamai",
     quote: "ล้มแล้วเรียนรู้ ลุกแล้วเติบโต",
-    photo: "images/S__4964435.jpg",
+    photo: "images/yim_261223_1.jpg",
   },
   {
     name: "นางสาวจุฑาทิพย์ วาทินกุล",
@@ -115,7 +106,7 @@ const MEMBERS = [
     classroom: "แผนการเรียนวิทยาศาสตร์-สุขภาพ",
     bio: "ช่องทางการติดต่อ: ig : mon_jtt_53",
     quote: "ผิดพลาดได้ แต่ต้องเรียนรู้",
-    photo: "images/S__4964414.jpg",
+    photo: "images/mon_261223_1.jpg",
   },
   {
     name: "นายกิตติกุล หาญชีวกุล",
@@ -124,7 +115,7 @@ const MEMBERS = [
     classroom: "แผนการเรียนวิทยาศาสตร์-คอมพิวเตอร์",
     bio: "ช่องทางการติดต่อ: ig : K._kullyyyy",
     quote: "ไม่ฆ่าน้อง ไม่ฟ้องนาย",
-    photo: "images/S__4964434.jpg",
+    photo: "images/kul_261223_1.jpg",
   },
   {
     name: "นายธนาธิป วรโชติวนาไพร",
@@ -133,7 +124,7 @@ const MEMBERS = [
     classroom: "แผนการเรียนวิทยาศาสตร์-คอมพิวเตอร์",
     bio: "ช่องทางการติดต่อ: ig : _nozzx10",
     quote: "เรียนรู้ละเติบโต ดีกว่าโตแล้วไม่ทำ",
-    photo: "images/S__4964431.jpg",
+    photo: "images/no_261223_1.jpg",
   },
   {
     name: "นายปิรวัฒน์ หลงละ",
@@ -142,7 +133,16 @@ const MEMBERS = [
     classroom: "แผนการเรียน csp",
     bio: "ช่องทางการติดต่อ: ig : my_1_8.1",
     quote: "ไม่เก่งอ่ะฝึกได้แต่ห้ามยอมแพ้สิ่งที่ยังมีโอกาศได้",
-    photo: "images/S__4964430.jpg",
+    photo: "images/pirawat_261223_1.jpg",
+  },
+  {
+    name: "นายศตายุ แบ่งเงินกู้",
+    nickname: "มัทธิว",
+    position: "สมาชิกพรรค",
+    classroom: "แผนการเรียนวิทยาศาสตร์-คณิตศาสตร์",
+    bio: "ช่องทางการติดต่อ: ig : satayu_p9",
+    quote: "การดูถูกคือเสียงของคนที่กลัวความจริง",
+    photo: "images/_261223_1.jpg",
   },
 ];
 
